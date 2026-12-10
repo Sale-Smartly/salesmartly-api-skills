@@ -15,10 +15,11 @@
 
 ```python
 import hashlib
+import os
 
-api_key = "AtGj4SbRIs7XCKt"
+api_key = os.environ["SALESMARTLY_API_KEY"]
 params = {
-    "project_id": "f9m526",
+    "project_id": os.environ["SALESMARTLY_PROJECT_ID"],
     "page": "1",
     "page_size": "5",
     "updated_time": '{"start":1770540602,"end":1773132602}'
@@ -35,24 +36,24 @@ sign_str = "&".join(sign_parts)
 
 # 3. MD5 加密（32 位小写）
 sign = hashlib.md5(sign_str.encode()).hexdigest()
-print(f"签名：{sign}")
+# 仅在请求头中使用 sign，不要输出到日志或提交到仓库。
 ```
 
 ### 示例
 
 ```
-签名字符串：AtGj4SbRIs7XCKt&page=1&page_size=5&project_id=f9m526&updated_time={"start":1770540602,"end":1773132602}
-MD5 签名：9e6c081465718670b907e544ad1ec98b
+签名字符串：<your_api_key>&page=1&page_size=5&project_id=<your_project_id>&updated_time={"start":1770540602,"end":1773132602}
+MD5 签名：<computed_signature>
 ```
 
 ## 📡 请求头
 
 ```http
-GET /api/v2/get-contact-list?project_id=f9m526&updated_time=...&page=1&page_size=5 HTTP/1.1
+GET /api/v2/get-contact-list?project_id=<your_project_id>&updated_time=...&page=1&page_size=5 HTTP/1.1
 Host: developer.salesmartly.com
 Content-Type: application/json
 User-Agent: SaleSmartly-Agent/1.0
-External-Sign: 9e6c081465718670b907e544ad1ec98b
+External-Sign: <computed_signature>
 ```
 
 ## 🔑 配置方式
@@ -77,4 +78,6 @@ export SALESMARTLY_PROJECT_ID="your_project_id"
 
 1. **API 域名**: `https://developer.salesmartly.com`
 2. **Token 安全**: 不要泄露 API Key
-3. **SSL 证书**: Python 请求时可能需要跳过证书验证
+3. **SSL 证书**: 保持证书与主机名验证开启；证书问题应修复信任链，不要跳过验证。
+4. **签名安全**: 签名也可能被重放，不要在示例、日志或错误报告中记录真实签名。
+5. **凭据泄露**: 立即在服务端吊销旧 Token 并检查调用日志；只修改文档不能使已泄露凭据失效。详见 [安全说明](../SECURITY.md)。

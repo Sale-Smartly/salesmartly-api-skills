@@ -29,7 +29,10 @@ wheels/
 
 # API Key (重要！不要提交)
 api-key.json
-api-key-temp.json
+api-key*.json
+.env
+.env.*
+!.env.example
 *.key
 *.secret
 

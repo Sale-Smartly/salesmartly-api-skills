@@ -28,7 +28,7 @@
 | 问题 | 描述 | 脚本如何处理 |
 |------|------|-------------|
 | **签名错误** | 参数排序、编码容易出错 | 统一签名函数 |
-| **SSL 验证** | 可能跳过验证，不安全 | 统一配置（可禁用） |
+| **SSL 验证** | 可能跳过验证，不安全 | 校验证书与主机名 |
 | **分页遗漏** | 只获取第一页数据 | `--all` 自动获取所有页 |
 | **时间格式** | 毫秒/秒容易混淆 | 自动转换（自然语言参数） |
 | **错误处理** | 需要自己解析错误码 | 统一错误提示 |
@@ -43,7 +43,7 @@
 import requests
 response = requests.get(
     "https://developer.salesmartly.com/api/v2/get-all-message-list",
-    params={"project_id": "f9m526", "page": 1}
+    params={"project_id": "<your_project_id>", "page": 1}
 )
 # 问题：
 # 1. 没有签名 → API 拒绝请求
