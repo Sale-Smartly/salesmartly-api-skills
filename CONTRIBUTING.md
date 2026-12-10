@@ -64,6 +64,12 @@ feat: 新增客户导出功能
 2. 没有语法错误
 3. 如果有新脚本，添加使用示例到 README
 
+4. 执行离线凭据检查，确保示例及文档不含真实 Token 或签名：
+   ```bash
+   python3 -m unittest discover -s tests -p 'test_credential_hygiene.py' -v
+   ```
+   凭据配置与泄露处置要求见 [SECURITY.md](SECURITY.md)。
+
 ## 📤 提交 PR
 
 1. 推送到你的分支：
